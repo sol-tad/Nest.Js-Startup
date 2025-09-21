@@ -7,6 +7,8 @@ import { PostsModule } from './posts/posts.module';
 import appConfig from './config/app.config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Post } from './posts/entities/post.entity';
+import { AuthModule } from './auth/auth.module';
+import { User } from './auth/entities/user.entity';
 
 @Module({
   imports: [
@@ -29,9 +31,10 @@ import { Post } from './posts/entities/post.entity';
       // synchronize:true
       type: 'sqlite',
       database: 'db.sqlite',
-      entities: [Post],
+      entities: [Post,User],
       synchronize: true,
     }),
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
