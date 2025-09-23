@@ -1,7 +1,9 @@
+import { User } from 'src/auth/entities/user.entity';
 import {
   Column,
   CreateDateColumn,
   Entity,
+  ManyToOne,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
@@ -17,12 +19,12 @@ export class Post {
   @Column({ length: 50 })
   content: string;
 
-  @Column({ length: 50 })
-  authorName: string;
 
   @CreateDateColumn()
   createdDate: Date;
-  
+  @ManyToOne(() => User, (user) => user.posts)
+  authorName: User;
+
   @UpdateDateColumn()
   updatedDate: Date;
 }
