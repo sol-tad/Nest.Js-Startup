@@ -20,6 +20,9 @@ import { PostExistsPipe } from './pipes/post-exist.pipe';
 import { Post as PostEntity } from './entities/post.entity';
 import { JwtAuthGuard } from 'src/auth/guards/jwt-auth.guard';
 import { CurrentUser } from 'src/auth/decorators/current-user.decorator';
+import { Roles } from 'src/auth/decorators/roles.decorators';
+import { UserRole } from 'src/auth/entities/user.entity';
+import { RolesGuard } from 'src/auth/guards/roles.guard';
 
 @Controller('posts')
 export class PostsController {
@@ -52,13 +55,16 @@ export class PostsController {
   ): Promise<PostEntity> {
     return this.postsService.create(creatPostData, user);
   }
+
+  @Roles(UserRole.ADMIN)
+  @UseGuards(JwtAuthGuard, RolesGuard)
   @UseGuards(JwtAuthGuard)
   @Put(':id')
   async update(
     @Param('id', ParseIntPipe, PostExistsPipe) id: number,
     @Body() updatePostData: UpdatePostDto,
-    @CurrentUser() user:any
+    @CurrentUser() user: any,
   ): Promise<PostEntity> {
-    return this.postsService.update(id, updatePostData,user);
+    return this.postsService.update(id, updatePostData, user);
   }
 }

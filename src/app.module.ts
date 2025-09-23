@@ -9,9 +9,16 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { Post } from './posts/entities/post.entity';
 import { AuthModule } from './auth/auth.module';
 import { User } from './auth/entities/user.entity';
+import { ThrottlerModule } from '@nestjs/throttler';
 
 @Module({
   imports: [
+    ThrottlerModule.forRoot([
+      {
+        ttl: 60000,
+        limit: 5,
+      },
+    ]),
     ConfigModule.forRoot({
       isGlobal: true,
       // validationSchema:Joi.object({
@@ -31,7 +38,7 @@ import { User } from './auth/entities/user.entity';
       // synchronize:true
       type: 'sqlite',
       database: 'db.sqlite',
-      entities: [Post,User],
+      entities: [Post, User],
       synchronize: true,
     }),
     AuthModule,
